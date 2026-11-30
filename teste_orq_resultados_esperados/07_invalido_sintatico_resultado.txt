@@ -1,0 +1,14 @@
+=== ANALISE LEXICA ===
+LexToken(INICIO,'INICIO',1,0)
+LexToken(VAR,'VAR',2,11)
+LexToken(ID,'x',2,15)
+LexToken(ATRIBUICAO,'=',2,17)
+LexToken(NUM,10,2,19)
+LexToken(IMPRIMIR,'IMPRIMIR',3,26)
+LexToken(ID,'x',3,35)
+
+=== ANALISE SINTATICA ===
+Erro sintático: fim inesperado do programa
+Erro: programa invalido.
+
+obs.: não gera um arquivo .py

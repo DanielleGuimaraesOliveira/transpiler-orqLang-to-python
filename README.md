@@ -113,63 +113,7 @@ O arquivo Python gerado poderá ser executado com:
 python testes/teste1.py
 ```
 
-**Observação sobre serviços:** o gerador atual produz chamadas no formato `servicos.nome_servico(...)`. Portanto, programas que utilizam `SERVICO` dependem de um módulo Python chamado `servicos` disponível no ambiente de execução, com as funções correspondentes. Caso esse módulo não esteja disponível, será necessário configurá-lo ou ajustar a importação no código Python gerado.
-
-## 7. Exemplo de programa OrqLang
-
-Arquivo `exemplo.orq`:
-
-```orq
-INICIO
-    VAR idade = 20
-    VAR nome = "Maria"
-
-    IMPRIMIR nome
-
-    SE idade >= 18 ENTAO
-        IMPRIMIR "Maior de idade"
-    SENAO
-        IMPRIMIR "Menor de idade"
-    FIM
-
-    REPITA 3 VEZES
-        IMPRIMIR "Executando"
-    FIM
-FIM
-```
-
-Execução:
-
-```bash
-python main.py exemplo.orq
-```
-
-O compilador gera um arquivo `exemplo.py` contendo as instruções Python equivalentes.
-
-## 8. Testes
-
-Os arquivos de teste devem possuir a extensão `.orq` e podem ser executados individualmente pelo comando:
-
-```bash
-python main.py caminho/do/arquivo.orq
-```
-
-Recomenda-se testar:
-
-- Declaração e atribuição de variáveis.
-- Tipos numéricos, textos e booleanos.
-- Operações aritméticas.
-- Operações de comparação.
-- Comandos condicionais (`SE` e `SENAO`).
-- Condicionais aninhadas.
-- Estruturas de repetição (`REPITA`).
-- Chamadas de serviços.
-- Programas com erros léxicos.
-- Programas com erros sintáticos.
-
-Os testes inválidos devem ser rejeitados pelo compilador, sem gerar um programa Python executável a partir de uma entrada incorreta.
-
-## 9. Observações
+## 7. Observações
 
 - O arquivo de entrada deve possuir a extensão `.orq`.
 - Os arquivos `main.py`, `lexico.py`, `sintatico.py` e `gerador.py` devem estar acessíveis no projeto.
@@ -177,9 +121,7 @@ Os testes inválidos devem ser rejeitados pelo compilador, sem gerar um programa
 - O código Python gerado é salvo automaticamente no diretório do arquivo de entrada.
 - Chamadas de serviços dependem da disponibilidade das funções correspondentes no módulo `servicos`.
 
-**Importante:** na implementação atual, o analisador léxico imprime o caractere inválido e continua a leitura, enquanto o analisador sintático imprime mensagens de erro. Para garantir a interrupção da compilação diante de qualquer erro, é necessário implementar o tratamento de erros com interrupção explícita antes da geração do código.
-
-## 10. Resumo dos comandos
+## 8. Resumo dos comandos
 
 | Ação | Comando |
 |---|---|
@@ -187,7 +129,7 @@ Os testes inválidos devem ser rejeitados pelo compilador, sem gerar um programa
 | Executar o compilador | `python main.py arquivo.orq` |
 | Executar o Python gerado | `python arquivo.py` |
 
-## 11. Tecnologias utilizadas
+## 9. Tecnologias utilizadas
 
 - **Python:** linguagem utilizada para implementar o compilador.
 - **PLY:** biblioteca utilizada para construir os analisadores léxico e sintático.

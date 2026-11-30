@@ -1,0 +1,14 @@
+  File "/workspaces/transpiler-orqLang-to-python/main.py", line 60, in <module>
+    compilar(sys.argv[1])
+    ~~~~~~~~^^^^^^^^^^^^^
+  File "/workspaces/transpiler-orqLang-to-python/main.py", line 18, in compilar
+    token = lexico.lexer.token()
+  File "/usr/local/python/3.14.2/lib/python3.14/site-packages/ply/lex.py", line 386, in token
+    newtok = self.lexerrorf(tok)
+  File "/workspaces/transpiler-orqLang-to-python/lexico.py", line 91, in t_error
+    raise ErroLexico(
+        f"Erro lexico: Caractere inválido {caractere!r} na linha {t.lineno}"
+    )
+lexico.ErroLexico: Erro lexico: Caractere inválido '@' na linha 6
+
+obs.: não gera um arquivo .py
