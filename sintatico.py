@@ -70,8 +70,6 @@ def p_argumentos_varios(p):
     'argumentos : argumentos VIRGULA expr'
     p[0] = p[1] + [p[3]]
 
-EXPRESSOES
-
 def p_expr(p):
     'expr : comparacao'
     p[0] = p[1]
