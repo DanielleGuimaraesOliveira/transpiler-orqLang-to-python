@@ -1,0 +1,11 @@
+INICIO
+    VAR nome = "Maria"
+    VAR idade = 20
+    VAR salario = 1500.50
+    VAR ativo = VERDADEIRO
+
+    IMPRIMIR nome
+    IMPRIMIR idade
+    IMPRIMIR salario
+    IMPRIMIR ativo
+FIM

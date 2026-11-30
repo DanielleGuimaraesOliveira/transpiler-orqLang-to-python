@@ -1,0 +1,11 @@
+INICIO
+    VAR a = 10
+    VAR b = 5
+
+    IMPRIMIR a == 10
+    IMPRIMIR a != b
+    IMPRIMIR b < a
+    IMPRIMIR b <= 5
+    IMPRIMIR a > b
+    IMPRIMIR a >= 10
+FIM

@@ -1,0 +1,14 @@
+INICIO
+    VAR idade = 20
+    VAR estudante = VERDADEIRO
+
+    SE idade >= 18 ENTAO
+        SE estudante == VERDADEIRO ENTAO
+            IMPRIMIR "Adulto estudante"
+        SENAO
+            IMPRIMIR "Adulto nao estudante"
+        FIM
+    SENAO
+        IMPRIMIR "Menor de idade"
+    FIM
+FIM

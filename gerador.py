@@ -2,8 +2,6 @@
 def gerar_codigo(ast):
 
     codigo = []
-
-    # Percorre todos os comandos do programa
     for comando in ast:
         codigo.append(gerar_comando(comando))
 
@@ -11,36 +9,27 @@ def gerar_codigo(ast):
 
 
 def gerar_comando(comando, indentacao=0):
-    """
-    Identifica o tipo de comando e gera
-    o código Python correspondente.
-    """
 
     espacos = "    " * indentacao
     tipo = comando[0]
 
-    # VAR
     if tipo == "VAR":
         nome = comando[1]
         valor = gerar_expr(comando[2])
 
         return f"{espacos}{nome} = {valor}"
 
-    # IMPRIMIR
     elif tipo == "IMPRIMIR":
         valor = gerar_expr(comando[1])
 
         return f"{espacos}print({valor})"
 
-    # SERVICO
     elif tipo == "SERVICO":
         return gerar_servico(comando, indentacao)
 
-    # SE
     elif tipo == "SE":
         return gerar_se(comando, indentacao)
 
-    # REPITA
     elif tipo == "REPITA":
         return gerar_repita(comando, indentacao)
 
@@ -49,30 +38,21 @@ def gerar_comando(comando, indentacao=0):
 
 
 def gerar_expr(expr):
-    """
-    Transforma as estruturas de expressão
-    da AST em expressões Python.
-    """
 
     tipo = expr[0]
 
-    # Identificador
     if tipo == "ID":
         return expr[1]
 
-    # Número
     elif tipo == "NUM":
         return repr(expr[1])
 
-    # String
     elif tipo == "STR":
         return repr(expr[1])
 
-    # Booleano
     elif tipo == "BOOLEANO":
         return "True" if expr[1] else "False"
 
-    # Operação aritmética
     elif tipo == "OPERACAO":
         operador = expr[1]
         esquerda = gerar_expr(expr[2])
@@ -80,7 +60,6 @@ def gerar_expr(expr):
 
         return f"({esquerda} {operador} {direita})"
 
-    # Comparação
     elif tipo == "COMPARACAO":
         operador = expr[1]
         esquerda = gerar_expr(expr[2])
@@ -88,7 +67,6 @@ def gerar_expr(expr):
 
         return f"({esquerda} {operador} {direita})"
 
-    # Número negativo
     elif tipo == "NEGATIVO":
         valor = gerar_expr(expr[1])
 
@@ -99,9 +77,6 @@ def gerar_expr(expr):
 
 
 def gerar_servico(comando, indentacao=0):
-    """
-    Gera a chamada Python para um serviço.
-    """
 
     espacos = "    " * indentacao
 
@@ -109,7 +84,6 @@ def gerar_servico(comando, indentacao=0):
     argumentos = comando[2]
     saida = comando[3]
 
-    # Transforma cada argumento em código Python
     argumentos_python = [
         gerar_expr(argumento)
         for argumento in argumentos
@@ -117,22 +91,16 @@ def gerar_servico(comando, indentacao=0):
 
     argumentos_texto = ", ".join(argumentos_python)
 
-    # Monta a chamada do serviço
     chamada = f"servicos.{nome_servico}({argumentos_texto})"
 
-    # Caso exista variável de saída
     if saida is not None:
         return f"{espacos}{saida} = {chamada}"
 
-    # Caso não exista variável de saída
     return f"{espacos}{chamada}"
 
 
 def gerar_se(comando, indentacao=0):
-    """
-    Gera um condicional Python.
-    """
-
+   
     espacos = "    " * indentacao
 
     condicao = gerar_expr(comando[1])
@@ -141,7 +109,6 @@ def gerar_se(comando, indentacao=0):
 
     resultado = []
 
-    # IF
     resultado.append(f"{espacos}if {condicao}:")
 
     for cmd in comandos_se:
@@ -149,7 +116,6 @@ def gerar_se(comando, indentacao=0):
             gerar_comando(cmd, indentacao + 1)
         )
 
-    # ELSE
     if comandos_senao is not None:
 
         resultado.append(f"{espacos}else:")
@@ -163,10 +129,6 @@ def gerar_se(comando, indentacao=0):
 
 
 def gerar_repita(comando, indentacao=0):
-    """
-    Gera um loop Python para REPITA.
-    """
-
     espacos = "    " * indentacao
 
     quantidade = gerar_expr(comando[1])

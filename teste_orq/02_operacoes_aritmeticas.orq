@@ -1,0 +1,19 @@
+INICIO
+    VAR resultado1 = 2 + 3 * 4
+
+    VAR resultado2 = (2 + 3) * 4
+
+    VAR resultado3 = 10 - 3 - 2
+
+    VAR resultado4 = -5 + 8
+    VAR resultado5 = -(2 + 3)
+
+    VAR resultado6 = 5 / 2
+
+    IMPRIMIR resultado1
+    IMPRIMIR resultado2
+    IMPRIMIR resultado3
+    IMPRIMIR resultado4
+    IMPRIMIR resultado5
+    IMPRIMIR resultado6
+FIM

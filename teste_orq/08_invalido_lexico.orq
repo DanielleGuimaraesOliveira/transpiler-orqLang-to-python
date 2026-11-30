@@ -1,0 +1,9 @@
+INICIO
+    VAR idade = 20
+    VAR nome = "Maria"
+    VAR salario = 1500.0
+
+    VAR resultado = idade @ 5
+
+    IMPRIMIR resultado
+FIM

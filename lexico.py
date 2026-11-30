@@ -81,8 +81,14 @@ def t_COMMENT(t):
     r'\#.*'
     pass
 
-def t_error(t):
-    print(f"Caractere inválido: {t.value[0]}")
-    t.lexer.skip(1)
+class ErroLexico(Exception):
+    pass
 
+
+def t_error(t):
+    caractere = t.value[0]
+
+    raise ErroLexico(
+        f"Erro lexico: Caractere inválido {caractere!r} na linha {t.lineno}"
+    )
 lexer = lex.lex()

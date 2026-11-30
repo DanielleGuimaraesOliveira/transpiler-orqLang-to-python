@@ -1,0 +1,16 @@
+INICIO
+    VAR idade = 20
+    VAR saldo = 50
+
+    SE idade >= 18 ENTAO
+        IMPRIMIR "Maior de idade"
+    SENAO
+        IMPRIMIR "Menor de idade"
+    FIM
+
+    SE saldo > 100 ENTAO
+        IMPRIMIR "Saldo alto"
+    SENAO
+        IMPRIMIR "Saldo baixo"
+    FIM
+FIM

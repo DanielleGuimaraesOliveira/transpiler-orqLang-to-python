@@ -1,0 +1,15 @@
+INICIO
+    VAR contador = 1
+
+    REPITA 3 VEZES
+        IMPRIMIR "Repeticao"
+    FIM
+
+    # A expressao da contagem pode ser uma expressao numerica
+    REPITA 2 + 1 VEZES
+        IMPRIMIR contador
+        VAR contador = contador + 1
+    FIM
+
+    IMPRIMIR contador
+FIM
